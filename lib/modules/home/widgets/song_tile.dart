@@ -21,14 +21,10 @@ class SongTile extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return ListTile(
-
       onTap: onTap,
-
       contentPadding: EdgeInsets.zero,
-
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(10),
-
         child: Image.network(
           song.imageUrl,
           width: 55,
@@ -38,18 +34,13 @@ class SongTile extends StatelessWidget {
       ),
 
       title: Text(song.title),
-
       subtitle: Text(song.artist),
-
       trailing: IconButton(
-
         onPressed: onFavorite,
-
         icon: Icon(
           song.isFavorite
               ? Icons.favorite
               : Icons.favorite_border,
-
           color: song.isFavorite
               ? Colors.red
               : Colors.white,

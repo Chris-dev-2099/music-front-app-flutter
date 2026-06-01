@@ -15,76 +15,78 @@ class LoginScreen extends GetView<AuthController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 60),
-              const Text(
-                'Bienvenido',
-                style: AppTextStyles.title,
-              ),
-
-              const SizedBox(height: 10),
-
-              const Text(
-                'Inicia sesión para continuar',
-                style: AppTextStyles.subtitle,
-              ),
-
-              const SizedBox(height: 40),
-
-              CustomTextField(
-                controller: controller.emailController,
-                hint: 'Correo',
-              ),
-
-              const SizedBox(height: 20),
-
-              CustomTextField(
-                controller: controller.passwordController,
-                hint: 'Contraseña',
-                obscureText: true,
-              ),
-
-              const SizedBox(height: 30),
-
-              Obx(
-                    () => CustomButton(
-                  text: 'Iniciar Sesión',
-
-                  isLoading: controller.isLoading.value,
-
-                  onPressed: controller.login,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 60),
+                const Text(
+                  'Bienvenido',
+                  style: AppTextStyles.title,
                 ),
-              ),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 10),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                const Text(
+                  'Inicia sesión para continuar',
+                  style: AppTextStyles.subtitle,
+                ),
 
-                children: [
+                const SizedBox(height: 40),
 
-                  const Text(
-                    '¿No tienes cuenta?',
+                CustomTextField(
+                  controller: controller.emailController,
+                  hint: 'Nombre de Usuario',
+                ),
+
+                const SizedBox(height: 20),
+
+                CustomTextField(
+                  controller: controller.passwordController,
+                  hint: 'Contraseña',
+                  obscureText: true,
+                ),
+
+                const SizedBox(height: 30),
+
+                Obx(
+                      () => CustomButton(
+                    text: 'Iniciar Sesión',
+
+                    isLoading: controller.isLoading.value,
+
+                    onPressed: controller.login,
                   ),
+                ),
 
-                  TextButton(
-                    onPressed: () {
-                      Get.toNamed(
-                        AppRoutes.register,
-                      );
-                    },
+                const SizedBox(height: 20),
 
-                    child: const Text(
-                      'Registrarse',
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+
+                    const Text(
+                      '¿No tienes cuenta?',
                     ),
-                  ),
-                ],
-              ),
-            ],
+
+                    TextButton(
+                      onPressed: () {
+                        Get.toNamed(
+                          AppRoutes.register,
+                        );
+                      },
+
+                      child: const Text(
+                        'Registrarse',
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

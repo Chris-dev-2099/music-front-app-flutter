@@ -1,4 +1,6 @@
+import 'package:app_music_front_ciaf/modules/playlist/playlists_screen.dart';
 import 'package:app_music_front_ciaf/routes/routes.dart';
+import 'package:app_music_front_ciaf/services/favorite_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/home_controller.dart';
@@ -15,23 +17,83 @@ class HomeScreen extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       body: SafeArea(
         child: Obx(
-          () => Stack(
+              () => Stack(
             children: [
               SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 20),
-                    const Text(
-                      'Hola 👋',
-                      style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
+
+                    Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Hola 👋',
+                            style: TextStyle(
+                              fontSize: 32,
+                              fontWeight:
+                              FontWeight.bold,
+                            ),
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: () {
+                            Get.toNamed(
+                              AppRoutes.favorites,
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.favorite,
+                            color: Colors.red,
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: () {
+                            Get.to(
+                              () => PlaylistScreen(),
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.queue_music,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    Container(
+                      padding: const EdgeInsets.all(
+                        16,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white10,
+                        borderRadius:
+                        BorderRadius.circular(
+                          16,
+                        ),
+                      ),
+                      child: Row(
+                        children: const [
+                          Icon(
+                            Icons.library_music,
+                            size: 32,
+                          ),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Explora tus canciones favoritas y organiza playlists personalizadas.',
+                            ),
+                          ),
+                        ],
                       ),
                     ),
 
@@ -45,23 +107,22 @@ class HomeScreen extends GetView<HomeController> {
 
                     SizedBox(
                       height: 250,
-
                       child: ListView.builder(
-
-                        scrollDirection: Axis.horizontal,
-
-                        itemCount: controller.songs.length,
-
+                        scrollDirection:
+                        Axis.horizontal,
+                        itemCount:
+                        controller.songs.length,
                         itemBuilder: (_, index) {
-
-                          final song = controller.songs[index];
+                          final song =
+                          controller.songs[index];
 
                           return SongCard(
-
                             song: song,
-
                             onTap: () {
-                              controller.playSong(song);
+                              controller.playSong(
+                                song,
+                              );
+
                               Get.toNamed(
                                 AppRoutes.player,
                               );
@@ -80,29 +141,29 @@ class HomeScreen extends GetView<HomeController> {
                     const SizedBox(height: 20),
 
                     ListView.builder(
-
                       shrinkWrap: true,
-
                       physics:
                       const NeverScrollableScrollPhysics(),
-
-                      itemCount: controller.songs.length,
-
+                      itemCount:
+                      controller.songs.length,
                       itemBuilder: (_, index) {
-
                         final song =
                         controller.songs[index];
 
                         return SongTile(
-
                           song: song,
 
                           onTap: () {
-                            controller.playSong(song);
+                            controller.playSong(
+                              song,
+                            );
                           },
 
-                          onFavorite: () {
-                            controller.toggleFavorite(song);
+                          onFavorite: () async {
+                            await FavoriteService
+                                .addFavorite(
+                              song.id,
+                            );
                           },
                         );
                       },
@@ -113,16 +174,16 @@ class HomeScreen extends GetView<HomeController> {
                 ),
               ),
 
-              if (playerController.currentSong.value != null)
-
+              if (playerController
+                  .currentSong.value !=
+                  null)
                 Positioned(
-
                   left: 0,
                   right: 0,
                   bottom: 0,
-
                   child: MiniPlayer(
-                    song: playerController.currentSong.value!,
+                    song: playerController
+                        .currentSong.value!,
                   ),
                 ),
             ],

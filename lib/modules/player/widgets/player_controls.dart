@@ -6,10 +6,16 @@ class PlayerControls extends StatelessWidget {
 
   final VoidCallback onPlayPause;
 
+  final VoidCallback onNext;
+
+  final VoidCallback onPrevious;
+
   const PlayerControls({
     super.key,
     required this.isPlaying,
     required this.onPlayPause,
+    required this.onNext,
+    required this.onPrevious,
   });
 
   @override
@@ -22,11 +28,12 @@ class PlayerControls extends StatelessWidget {
       children: [
 
         IconButton(
-          onPressed: () {},
+
+          onPressed: onPrevious,
 
           icon: const Icon(
-            Icons.skip_previous,
-            size: 40,
+            Icons.skip_previous_rounded,
+            size: 42,
           ),
         ),
 
@@ -38,8 +45,8 @@ class PlayerControls extends StatelessWidget {
 
           child: Container(
 
-            width: 80,
-            height: 80,
+            width: 85,
+            height: 85,
 
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
@@ -48,11 +55,11 @@ class PlayerControls extends StatelessWidget {
 
             child: Icon(
               isPlaying
-                  ? Icons.pause
-                  : Icons.play_arrow,
+                  ? Icons.pause_rounded
+                  : Icons.play_arrow_rounded,
 
               color: Colors.black,
-              size: 40,
+              size: 45,
             ),
           ),
         ),
@@ -60,11 +67,12 @@ class PlayerControls extends StatelessWidget {
         const SizedBox(width: 20),
 
         IconButton(
-          onPressed: () {},
+
+          onPressed: onNext,
 
           icon: const Icon(
-            Icons.skip_next,
-            size: 40,
+            Icons.skip_next_rounded,
+            size: 42,
           ),
         ),
       ],

@@ -113,12 +113,10 @@ class PlayerScreen extends GetView<PlayerController> {
                 const Spacer(),
 
                 PlayerControls(
-
-                  isPlaying:
-                  controller.isPlaying.value,
-
-                  onPlayPause:
-                  controller.togglePlay,
+                  isPlaying: controller.isPlaying.value,
+                  onPlayPause: controller.togglePlay,
+                  onNext: controller.nextSong,
+                  onPrevious: controller.previousSong,
                 ),
 
                 const SizedBox(height: 40),

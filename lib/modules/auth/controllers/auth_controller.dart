@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:app_music_front_ciaf/routes/routes.dart';
 import 'package:flutter/material.dart';
+import '../../../services/auth_service.dart';
 import 'package:get/get.dart';
 
 class AuthController extends GetxController {
@@ -10,37 +13,75 @@ class AuthController extends GetxController {
 
   final isLoading = false.obs;
 
-  void login() async {
-
-    isLoading.value = true;
-
-    await Future.delayed(
-      const Duration(seconds: 2),
-    );
-
-    isLoading.value = false;
-
-    Get.offAllNamed(
-      AppRoutes.home,
-    );
+  bool validateFields({bool isRegister = false,}) {
+    if (isRegister && nameController.text.trim().isEmpty) {
+      Get.snackbar(
+        'Campo requerido',
+        'Ingresa un nombre de usuario',
+      );
+      return false;
+    }
+    if (emailController.text.trim().isEmpty) {
+      Get.snackbar(
+        'Campo requerido',
+        'Ingresa tu correo o usuario',
+      );
+      return false;
+    }
+    if (passwordController.text.trim().isEmpty) {
+      Get.snackbar(
+        'Campo requerido',
+        'Ingresa tu contraseña',
+      );
+      return false;
+    }
+    return true;
   }
 
-  void register() async {
+  Future<void> login() async {
+    if (!validateFields()) return;
+    try {
+      isLoading.value = true;
+      await AuthService.login(
+        username: emailController.text,
+        password: passwordController.text,
+      );
+      Get.offAllNamed(
+        AppRoutes.home,
+      );
+    } catch (e) {
+      log("Error al logear: $e");
+      Get.snackbar(
+        'Error',
+        e.toString(),
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
-    isLoading.value = true;
-
-    await Future.delayed(
-      const Duration(seconds: 2),
-    );
-
-    isLoading.value = false;
-
-    Get.snackbar(
-      'Registro',
-      'Usuario registrado',
-    );
-
-    Get.back();
+  Future<void> register() async {
+    if (!validateFields(isRegister: true,)) return;
+    try {
+      isLoading.value = true;
+      await AuthService.register(
+        username: nameController.text,
+        email: emailController.text,
+        password: passwordController.text,
+      );
+      Get.back();
+      Get.snackbar(
+        'Éxito',
+        'Usuario registrado',
+      );
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        e.toString(),
+      );
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   @override
